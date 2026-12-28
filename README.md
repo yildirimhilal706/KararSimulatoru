@@ -14,8 +14,8 @@ Uygulama her kararı **1000 olası ay** içinde dener ve sonuçları yan yana g�
 
 🔗 **Canlı demo:** _(Streamlit Cloud linkini buraya ekle)_
 
-<!-- Ekran görüntüsünü images/ klasörüne ekledikten sonra aşağıdaki satırın başındaki ve sonundaki yorum işaretlerini sil -->
-<!-- ![Uygulama ekran görüntüsü](images/ekran-goruntusu.png) -->
+<!-- Ekran görüntüsünü projeye ekran-goruntusu.png adıyla ekledikten sonra aşağıdaki satırın başındaki ve sonundaki yorum işaretlerini sil -->
+<!-- ![Uygulama ekran görüntüsü](ekran-goruntusu.png) -->
 
 ---
 
@@ -23,11 +23,11 @@ Uygulama her kararı **1000 olası ay** içinde dener ve sonuçları yan yana g�
 
 ```
 SQLite veritabanı  →  SQL sorguları  →  Talep modeli  →  Monte Carlo simülasyonu  →  Streamlit arayüzü
- (2 yıllık satış)     (sql/*.sql)      (scikit-learn)     (1000 olası ay)            (Plotly grafikleri)
+ (2 yıllık satış)     (sorgular.sql)    (scikit-learn)     (1000 olası ay)            (Plotly grafikleri)
 ```
 
-1. **Veri:** `src/veri_olustur.py` 5 ürünlü bir kafe için 2 yıllık günlük satış verisi üretir (fiyat, satılan adet, hafta sonu mu). Ürün maliyetleri, kira, faturalar ve çalışan maliyetleri ayrı tablolarda durur. Veri sentetiktir, yani gerçeğe benzetilerek üretilmiştir.
-2. **SQL:** Veriler `sql/sorgular.sql` içindeki kısa SQL sorgularıyla okunur (ürün özeti, aylık ciro vb.).
+1. **Veri:** `veri_olustur.py` 5 ürünlü bir kafe için 2 yıllık günlük satış verisi üretir (fiyat, satılan adet, hafta sonu mu). Ürün maliyetleri, kira, faturalar ve çalışan maliyetleri ayrı tablolarda durur. Veri sentetiktir, yani gerçeğe benzetilerek üretilmiştir.
+2. **SQL:** Veriler `sorgular.sql` içindeki kısa SQL sorgularıyla okunur (ürün özeti, aylık ciro vb.).
 3. **Model:** Her ürün için bir doğrusal regresyon modeli eğitilir:
    `adet = sabit + a × fiyat + b × hafta_sonu`.
    Böylece "fiyat 1 TL artarsa günde kaç adet az satarız" sorusunun cevabı veriden öğrenilir.
@@ -55,20 +55,17 @@ SQLite veritabanı  →  SQL sorguları  →  Talep modeli  →  Monte Carlo sim
 
 ```
 karar-simulatoru/
-├── app.py                  # Streamlit arayüzü
-├── requirements.txt        # Gerekli kütüphaneler
-├── sql/
-│   └── sorgular.sql        # Kullanılan SQL sorguları
-├── src/
-│   ├── veri_olustur.py     # Örnek veriyi üretir, SQLite'a yazar
-│   ├── veri.py             # SQL sorgularını çalıştırır
-│   ├── model.py            # Fiyat → talep modeli (scikit-learn)
-│   └── simulasyon.py       # Monte Carlo senaryo simülasyonu
-├── tests/
-│   └── test_simulasyon.py  # Basit testler
-├── data/                   # kafe.db burada otomatik oluşur
-└── images/                 # README ekran görüntüleri
+├── app.py              # Streamlit arayüzü
+├── veri_olustur.py     # Örnek veriyi üretir, SQLite'a yazar
+├── veri.py             # SQL sorgularını çalıştırır
+├── sorgular.sql        # Kullanılan SQL sorguları
+├── model.py            # Fiyat → talep modeli (scikit-learn)
+├── simulasyon.py       # Monte Carlo senaryo simülasyonu
+├── test_simulasyon.py  # Basit testler
+└── requirements.txt    # Gerekli kütüphaneler
 ```
+
+Veritabanı (kafe.db) uygulama ilk açıldığında otomatik oluşur.
 
 ## Kurulum ve çalıştırma
 
@@ -92,7 +89,7 @@ streamlit run app.py
 Tarayıcıda `http://localhost:8501` açılır. Veritabanı ilk açılışta otomatik oluşturulur. İstersen elle de oluşturabilirsin:
 
 ```bash
-python -m src.veri_olustur
+python veri_olustur.py
 ```
 
 Testleri çalıştırmak için:

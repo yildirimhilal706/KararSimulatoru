@@ -8,7 +8,7 @@ venv/
 .venv/
 
 # Veritabanı uygulama ilk açıldığında otomatik oluşturulur
-data/*.db
+*.db
 
 # Gizli ayarlar ve editör dosyaları
 .streamlit/secrets.toml

@@ -13,7 +13,7 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 
-from src.model import talep_tahmin_et
+from model import talep_tahmin_et
 
 HAFTA_ICI_GUN = 22   # bir ayda yaklaşık hafta içi gün sayısı
 HAFTA_SONU_GUN = 8   # bir ayda yaklaşık hafta sonu gün sayısı

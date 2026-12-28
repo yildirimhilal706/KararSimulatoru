@@ -5,7 +5,7 @@ Gerçek bir kafenin verisi elimizde olmadığı için, gerçeğe benzeyen
 2 yıllık günlük satış verisi üretiyoruz. Böylece proje herkesin
 bilgisayarında aynı şekilde çalışır.
 
-Çalıştırmak için:  python -m src.veri_olustur
+Çalıştırmak için:  python veri_olustur.py
 """
 
 import sqlite3
@@ -14,8 +14,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-# Veritabanı dosyasının yolu (data/kafe.db)
-VERITABANI = Path(__file__).resolve().parent.parent / "data" / "kafe.db"
+# Veritabanı dosyasının yolu (kafe.db)
+VERITABANI = Path(__file__).resolve().parent / "kafe.db"
 
 # Ürünler: temel fiyat (TL), birim maliyet (TL), hafta içi ortalama günlük satış,
 # fiyat hassasiyeti (fiyat 1 TL artınca günde kaç adet az satılır)

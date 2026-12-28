@@ -1,7 +1,7 @@
 """
 Veritabanından veri okuma işleri.
 
-SQL sorguları sql/sorgular.sql dosyasında duruyor. Bu dosya onları okuyup
+SQL sorguları sorgular.sql dosyasında duruyor. Bu dosya onları okuyup
 pandas tablosu (DataFrame) olarak döndürüyor.
 """
 
@@ -10,9 +10,9 @@ from pathlib import Path
 
 import pandas as pd
 
-from src.veri_olustur import VERITABANI, veritabani_olustur
+from veri_olustur import VERITABANI, veritabani_olustur
 
-SQL_DOSYASI = Path(__file__).resolve().parent.parent / "sql" / "sorgular.sql"
+SQL_DOSYASI = Path(__file__).resolve().parent / "sorgular.sql"
 
 
 def sorgulari_oku(dosya=SQL_DOSYASI):

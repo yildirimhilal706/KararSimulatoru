@@ -8,9 +8,9 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-from src.model import model_ozeti, modelleri_egit
-from src.simulasyon import Senaryo, ozet_cikar, senaryo_simule_et
-from src.veri import SORGULAR, sorgu_calistir
+from model import model_ozeti, modelleri_egit
+from simulasyon import Senaryo, ozet_cikar, senaryo_simule_et
+from veri import SORGULAR, sorgu_calistir
 
 st.set_page_config(page_title="İşletme Karar Simülatörü", page_icon="☕", layout="wide")
 
@@ -150,7 +150,7 @@ with sekme1:
     )
 
 with sekme2:
-    st.write("Bu tablolar `sql/sorgular.sql` dosyasındaki basit SQL sorgularıyla SQLite veritabanından okunuyor.")
+    st.write("Bu tablolar `sorgular.sql` dosyasındaki basit SQL sorgularıyla SQLite veritabanından okunuyor.")
 
     st.subheader("Aylık ciro")
     st.code(SORGULAR["aylik_ciro"].strip(), language="sql")
@@ -178,4 +178,4 @@ with sekme3:
         "Simülasyon bu modelle ortalama talebi bulur, modelin hata payı kadar da rastgele sapma ekler."
     )
     st.dataframe(model_ozeti(modeller), width="stretch", hide_index=True)
-    st.caption("Veri sentetiktir: gerçek bir kafeye ait değildir, `src/veri_olustur.py` ile üretilir.")
+    st.caption("Veri sentetiktir: gerçek bir kafeye ait değildir, `veri_olustur.py` ile üretilir.")

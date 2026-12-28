@@ -1,8 +1,8 @@
 """Basit testler. Çalıştırmak için:  pip install pytest  ve sonra  pytest"""
 
-from src.model import modelleri_egit, talep_tahmin_et
-from src.simulasyon import Senaryo, ozet_cikar, senaryo_simule_et
-from src.veri import sorgu_calistir
+from model import modelleri_egit, talep_tahmin_et
+from simulasyon import Senaryo, ozet_cikar, senaryo_simule_et
+from veri import sorgu_calistir
 
 SATISLAR = sorgu_calistir("tum_satislar")
 URUNLER = sorgu_calistir("urunler")
